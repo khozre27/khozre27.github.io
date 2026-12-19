@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Khozre Games — Independent HTML5 and mobile game studio based in Batumi, Georgia. Creators of Candy Blast: Explosion! for Facebook Instant Games." />
+  <title>Khozre Games — Official Studio Website</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263349;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #f472b6;
+      --radius: 16px;
+      --max: 920px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 58px 0 38px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    section { padding: 26px 0; }
+    .card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 16px 0 6px;
+      color: #e2e8f0;
+    }
+    p + p { margin-top: 10px; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .feature {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .feature strong { display: block; margin-bottom: 4px; color: var(--text); }
+    ul { margin: 8px 0 0 20px; color: var(--muted); }
+    li + li { margin-top: 6px; }
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fce7f3;
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 32px;
+      padding: 24px 0 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-badge">K</span>
+        <span>Khozre Games</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Independent Game Studio &bull; Batumi, Georgia</span>
+      <h1>Fun, instant-to-play games for everyone.</h1>
+      <p>
+        Khozre Games creates colorful HTML5 and mobile puzzle and arcade experiences designed for smooth play across Facebook Instant Games, mobile browsers, and Android devices.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#games">Explore Our Games</a>
+        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="card">
+        <h2>Featured Game: Candy Blast: Explosion!</h2>
+        <p class="muted">
+          A bright 3D toy-box match-3 puzzle adventure built for Facebook Instant Games. Match colorful candies, trigger explosive combos, explore themed worlds, and enjoy quick sessions with zero downloads required.
+        </p>
+        <div class="grid">
+          <div class="feature">
+            <strong>Themed Progression</strong>
+            <span class="muted">Multiple worlds, special obstacles, boosters, daily gifts, and rewarding level goals.</span>
+          </div>
+          <div class="feature">
+            <strong>Cloud Save &amp; Localization</strong>
+            <span class="muted">Seamless progress syncing via Facebook Instant Games with English and Georgian support.</span>
+          </div>
+          <div class="feature">
+            <strong>Fair Monetization</strong>
+            <span class="muted">Free to play with optional rewarded video ads and balanced in-app purchases.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="card">
+        <h2>About Khozre Games</h2>
+        <p class="muted">
+          Founded in Batumi, Georgia, Khozre Games is an independent studio dedicated to building accessible, responsive casual games. We focus on clean visual design, reliable mobile performance, and compliance with platform safety and monetization standards.
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="card">
+        <h2>Privacy Policy</h2>
+        <p class="muted"><strong>Last updated:</strong> December 19, 2026</p>
+        <p class="muted">
+          Khozre Games respects your privacy. This Privacy Policy explains how information is handled when you play <strong>Candy Blast: Explosion!</strong> and other games published by Khozre Games on Facebook Instant Games and the web.
+        </p>
+
+        <h3>1. Information We Access</h3>
+        <ul>
+          <li><strong>Platform Player Profile:</strong> When playing on Facebook Instant Games, the platform may provide a player ID, display name, and avatar photo solely to identify your game session and display player profiles.</li>
+          <li><strong>Gameplay &amp; Progress Data:</strong> Levels, scores, virtual currency balances, boosters, and settings are stored locally on your device and synced via Facebook Instant Games Cloud Save (<code>FBInstant.player.setDataAsync</code>).</li>
+          <li><strong>Advertising &amp; Purchases:</strong> Optional rewarded video ads are delivered through Meta Audience Network, and optional in-app purchases are processed by Meta Payments. Khozre Games does not collect or store your payment card or banking details.</li>
+        </ul>
+
+        <h3>2. How We Use Information</h3>
+        <ul>
+          <li>To save and restore your game progress across sessions.</li>
+          <li>To deliver optional rewarded ads and fulfill in-app purchases.</li>
+          <li>To maintain stability, fix bugs, and improve gameplay quality.</li>
+        </ul>
+
+        <h3>3. Data Retention &amp; Deletion</h3>
+        <p class="muted">
+          You can clear local device data at any time through your browser or app settings. To request deletion of any game data associated with your player ID, please contact us using the details in the Contact section below.
+        </p>
+
+        <h3>4. Children's Privacy</h3>
+        <p class="muted">
+          Our games are intended for a general audience and do not knowingly collect personal information directly from children under 13 outside the standard protections provided by the host platform.
+        </p>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="card">
+        <h2>Terms of Service</h2>
+        <p class="muted">
+          By accessing or playing Khozre Games titles, you agree to use them lawfully and fairly. Virtual items (such as coins, gems, boosters, and VIP perks) are for in-game use only, have no real-world monetary value, and cannot be exchanged for cash. Purchases made through Facebook Instant Games are subject to Meta's payment and refund policies.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card">
+        <h2>Contact &amp; Support</h2>
+        <p class="muted">
+          <strong>Studio:</strong> Khozre Games<br />
+          <strong>Location:</strong> Batumi, Georgia<br />
+          <strong>Support Email:</strong> <a href="mailto:Xozre96@gmail.com">Xozre96@gmail.com</a>
+        </p>
+        <p class="muted" style="margin-top:10px;">
+          GitHub: <a href="https://github.com/khozre27" target="_blank" rel="noopener">github.com/khozre27</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Khozre Games &bull; Batumi, Georgia. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
